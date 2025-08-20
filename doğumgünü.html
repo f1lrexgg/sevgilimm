@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Evlenme Teklifi</title>
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #111;
+    color: #fff;
+    font-family: 'Arial', sans-serif;
+    text-align: center;
+  }
+  button {
+    margin: 20px;
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  button:hover {
+    transform: scale(1.1);
+  }
+  #message {
+    margin-top: 30px;
+    font-size: 24px;
+    font-weight: bold;
+  }
+  .heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: red;
+    clip-path: polygon(50% 0%, 61% 17%, 98% 35%, 79% 75%, 50% 100%, 21% 75%, 2% 35%, 39% 17%);
+    animation: float 1s linear forwards;
+  }
+  @keyframes float {
+    0% {opacity: 1; transform: translateY(0) scale(1);}
+    100% {opacity: 0; transform: translateY(-200px) scale(2);}
+  }
+</style>
+</head>
+<body>
+
+<h1>YAKIISSSIIKKLIIMMM BEKLEEE BİRER ÖMÜÜÜRR BERAAABBEERRR OLLLUURR MUSUSUUNN???</h1>
+<button id="yes">EVET</button>
+<button id="no">HAYIR</button>
+<div id="message"></div>
+
+<audio id="song" 
+src="dilerim-ki.mp3"></audio>
+<script>
+// Pixel kalpler fonksiyonu
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.style.left = Math.random() * window.innerWidth + 'px';
+  heart.style.top = window.innerHeight + 'px';
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 1000);
+}
+
+// EVET butonu
+document.getElementById('yes').addEventListener('click', () => {
+  // Kalpler oluştur
+  for(let i=0; i<30; i++){
+    setTimeout(createHeart, i*100);
+  }
+  document.getElementById('message').innerText = "YERİM SENİİ COOKK SEVIYOOMM SENİİİ EEEŞEEEEĞİİMM";
+});
+
+// HAYIR butonu
+document.getElementById('no').addEventListener('click', () => {
+  document.getElementById('message').innerText = "SİKERŞM SENİN AMINI GÖTÜNÜ";
+});
+</script>
+
+</body>
+</html>
